@@ -3,23 +3,26 @@
     <v-row class="text-center">
 
       <v-col class="my-6">
-        <h1 class="display-2 my-10">
+        <h1 class="display-2 my-10 secondary--text">
           Bienvenue sur <br> Confort Energy
         </h1>
 
-        <p class="subheading font-weight-regular">
+        <p class="subtitle-1 primary--text font-weight-medium mb-2">
+          Votre confort, notre métier
+        </p>
+
+        <p class="subheading font-weight-regular grey--text text--darken-1">
           Notre site Internet est actuellement en construction
         </p>
       </v-col>
 
-      <v-col
-        cols="12">
+      <v-col cols="12">
         <v-img
           :src="require('../assets/trowel.png')"
+          alt="Rénovation et isolation du bâtiment"
           contain
           height="160"
         />
-
       </v-col>
 
     </v-row>
@@ -29,58 +32,5 @@
 <script>
   export default {
     name: 'HelloWorld',
-
-    data: () => ({
-      ecosystem: [
-        {
-          text: 'vuetify-loader',
-          href: 'https://github.com/vuetifyjs/vuetify-loader',
-        },
-        {
-          text: 'github',
-          href: 'https://github.com/vuetifyjs/vuetify',
-        },
-        {
-          text: 'awesome-vuetify',
-          href: 'https://github.com/vuetifyjs/awesome-vuetify',
-        },
-      ],
-      importantLinks: [
-        {
-          text: 'Documentation',
-          href: 'https://vuetifyjs.com',
-        },
-        {
-          text: 'Chat',
-          href: 'https://community.vuetifyjs.com',
-        },
-        {
-          text: 'Made with Vuetify',
-          href: 'https://madewithvuejs.com/vuetify',
-        },
-        {
-          text: 'Twitter',
-          href: 'https://twitter.com/vuetifyjs',
-        },
-        {
-          text: 'Articles',
-          href: 'https://medium.com/vuetify',
-        },
-      ],
-      whatsNext: [
-        {
-          text: 'Explore components',
-          href: 'https://vuetifyjs.com/components/api-explorer',
-        },
-        {
-          text: 'Select a layout',
-          href: 'https://vuetifyjs.com/getting-started/pre-made-layouts',
-        },
-        {
-          text: 'Frequently Asked Questions',
-          href: 'https://vuetifyjs.com/getting-started/frequently-asked-questions',
-        },
-      ],
-    }),
   }
 </script>

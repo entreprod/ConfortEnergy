@@ -2,11 +2,11 @@
     <v-app-bar
       app
       color="white"
-      dark
+      elevation="2"
     >
       <div class="d-flex align-center">
         <v-img
-          alt="Vuetify Logo"
+          alt="Logo Confort Energy"
           class="shrink"
           contain
           :src="require('../assets/logoce2.png')"
