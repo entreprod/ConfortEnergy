@@ -3,7 +3,7 @@
     app
     flat
     height="78"
-    :color="scrolled ? 'rgba(250,246,240,0.92)' : 'transparent'"
+    color="white"
     :class="['nav', { 'nav--scrolled': scrolled }]"
   >
     <router-link to="/" class="d-flex align-center">
@@ -44,9 +44,8 @@
     <v-dialog v-model="menu" fullscreen transition="dialog-bottom-transition">
       <div class="plan-card">
         <div class="plan-head">
-          <div>
-            <div class="plan-eyebrow">Confort Energy</div>
-            <div class="plan-title">Trouvez votre pièce</div>
+          <div class="plan-brand" @click="go('/')">
+            <v-img alt="Logo Confort Energy" contain :src="require('../assets/logoce2.png')" width="118" />
           </div>
           <v-btn icon small class="plan-close" aria-label="Fermer le menu" @click="menu = false">
             <v-icon>mdi-close</v-icon>
@@ -54,7 +53,9 @@
         </div>
 
         <div class="plan-stage">
-        <svg class="plan-svg" viewBox="0 0 300 364" xmlns="http://www.w3.org/2000/svg" role="navigation" aria-label="Plan de navigation">
+          <div class="plan-stage-inner">
+            <div class="plan-title plan-title--center">Trouvez votre pièce</div>
+            <svg class="plan-svg" viewBox="0 0 300 364" xmlns="http://www.w3.org/2000/svg" role="navigation" aria-label="Plan de navigation">
           <!-- mur extérieur (coins droits) -->
           <rect x="8" y="8" width="284" height="348" class="wall-outer" />
 
@@ -138,6 +139,7 @@
             <line class="entry-cut" x1="18" y1="8" x2="52" y2="8" />
           </g>
         </svg>
+          </div>
         </div>
       </div>
     </v-dialog>
@@ -200,7 +202,7 @@ export default {
 .plan-card {
   background: #faf6f0;
   min-height: 100vh;
-  padding: 18px 20px 28px;
+  padding: 14px 16px 28px;
   display: flex;
   flex-direction: column;
 }
@@ -210,26 +212,32 @@ export default {
   align-items: center;
   justify-content: center;
 }
+.plan-stage-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
 .plan-head {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  margin-bottom: 14px;
+  margin-bottom: 8px;
 }
-.plan-eyebrow {
-  font-family: 'Inter', sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  font-size: 0.64rem;
-  font-weight: 600;
-  color: #c2724e;
+.plan-brand {
+  cursor: pointer;
+  width: 118px;
 }
 .plan-title {
   font-family: 'Fraunces', serif;
   font-weight: 600;
-  font-size: 1.32rem;
+  font-size: 1.5rem;
   color: #2b2724;
   line-height: 1.1;
+}
+.plan-title--center {
+  text-align: center;
+  margin-bottom: 28px;
 }
 .plan-close { color: #8a8178 !important; }
 
