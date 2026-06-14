@@ -225,10 +225,11 @@ export default {
   left: 0;
   right: 0;
   z-index: 2;
+  height: 78px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 16px;
+  padding: 0 16px;
 }
 .plan-brand {
   cursor: pointer;
