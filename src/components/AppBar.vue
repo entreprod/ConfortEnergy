@@ -41,7 +41,7 @@
     </v-btn>
 
     <!-- MENU « PLAN DE MAISON » -->
-    <v-dialog v-model="menu" max-width="360" content-class="plan-dialog" transition="dialog-bottom-transition">
+    <v-dialog v-model="menu" fullscreen transition="dialog-bottom-transition">
       <div class="plan-card">
         <div class="plan-head">
           <div>
@@ -53,6 +53,7 @@
           </v-btn>
         </div>
 
+        <div class="plan-stage">
         <svg class="plan-svg" viewBox="0 0 300 364" xmlns="http://www.w3.org/2000/svg" role="navigation" aria-label="Plan de navigation">
           <!-- mur extérieur (coins droits) -->
           <rect x="8" y="8" width="284" height="348" class="wall-outer" />
@@ -87,25 +88,25 @@
           <!-- couloir (décor, non cliquable) -->
           <g class="room room--static">
             <rect class="room-fill" x="133" y="9" width="34" height="346" />
-            <text class="corridor-label" x="150" y="214" text-anchor="middle" transform="rotate(-90 150 214)">couloir</text>
+            <text class="corridor-label" x="150" y="214" text-anchor="middle" transform="rotate(-90 150 214)">Couloir</text>
           </g>
 
           <!-- salle de bain (décor, non cliquable) -->
           <g class="room room--static">
             <rect class="room-fill" x="169" y="131" width="122" height="96" />
             <text class="sdb-glyph" x="230" y="172" text-anchor="middle">&#xF09A0;</text>
-            <text class="room-sub" x="230" y="196" text-anchor="middle">salle de bain</text>
+            <text class="room-sub" x="230" y="196" text-anchor="middle">Salle de bain</text>
           </g>
 
           <!-- jonction beige : ouverture de porte couloir/sdb en beige (pas de barre blanche) -->
           <rect class="beige-bridge" x="164" y="160" width="8" height="34" />
 
-          <!-- ACCUEIL — entrée (ouverte sur le couloir : le remplissage rejoint le couloir, sans barre blanche) -->
-          <g class="room" :class="{ 'is-active': isActive('/') }" @click="go('/')">
+          <!-- ACCUEIL — entrée (fond beige comme le couloir) -->
+          <g class="room room--entry" :class="{ 'is-active': isActive('/') }" @click="go('/')">
             <rect class="room-fill" x="9" y="9" width="125" height="62" />
             <text class="room-glyph" x="70" y="31" text-anchor="middle">&#xF06A1;</text>
             <text class="nav-word" x="70" y="49" text-anchor="middle">Accueil</text>
-            <text class="room-sub" x="70" y="61" text-anchor="middle">entrée</text>
+            <text class="room-sub" x="70" y="61" text-anchor="middle">Entrée</text>
           </g>
 
           <!-- RÉALISATIONS — salon -->
@@ -113,15 +114,15 @@
             <rect class="room-fill" x="9" y="73" width="122" height="282" />
             <text class="room-glyph" x="70" y="196" text-anchor="middle">&#xF156D;</text>
             <text class="nav-word" x="70" y="222" text-anchor="middle">Réalisations</text>
-            <text class="room-sub" x="70" y="235" text-anchor="middle">salon</text>
+            <text class="room-sub" x="70" y="235" text-anchor="middle">Salon</text>
           </g>
 
           <!-- SERVICES — cuisine -->
           <g class="room" :class="{ 'is-active': isActive('/services') }" @click="go('/services')">
             <rect class="room-fill" x="169" y="9" width="122" height="120" />
-            <text class="room-glyph" x="230" y="62" text-anchor="middle">&#xF0A70;</text>
+            <text class="room-glyph" x="230" y="60" font-size="20" text-anchor="middle">&#xF0A70;</text>
             <text class="nav-word" x="230" y="88" text-anchor="middle">Services</text>
-            <text class="room-sub" x="230" y="101" text-anchor="middle">cuisine</text>
+            <text class="room-sub" x="230" y="101" text-anchor="middle">Cuisine</text>
           </g>
 
           <!-- CONTACT — chambre -->
@@ -129,14 +130,12 @@
             <rect class="room-fill" x="169" y="229" width="122" height="126" />
             <text class="room-glyph" x="230" y="290" text-anchor="middle">&#xF0099;</text>
             <text class="nav-word" x="230" y="316" text-anchor="middle">Contact</text>
-            <text class="room-sub" x="230" y="328" text-anchor="middle">chambre</text>
+            <text class="room-sub" x="230" y="328" text-anchor="middle">Chambre</text>
           </g>
 
-          <!-- porte d'entrée (sur le mur extérieur, accent terracotta) -->
+          <!-- porte d'entrée : simple ouverture dans le mur extérieur -->
           <g class="entry-door">
             <line class="entry-cut" x1="18" y1="8" x2="52" y2="8" />
-            <line class="entry-leaf" x1="18" y1="8" x2="18" y2="42" />
-            <path class="entry-arc" d="M18,42 A34,34 0 0 0 52,8" />
           </g>
 
           <!-- boussole -->
@@ -145,6 +144,7 @@
             <path d="M28,346 l-4,9 4,-3 4,3 z" />
           </g>
         </svg>
+        </div>
       </div>
     </v-dialog>
   </v-app-bar>
@@ -205,9 +205,16 @@ export default {
 /* ---------- Menu plan de maison ---------- */
 .plan-card {
   background: #faf6f0;
-  border-radius: 22px;
-  padding: 20px 20px 14px;
-  box-shadow: 0 30px 70px rgba(43, 39, 36, 0.28);
+  min-height: 100vh;
+  padding: 18px 20px 28px;
+  display: flex;
+  flex-direction: column;
+}
+.plan-stage {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .plan-head {
   display: flex;
@@ -234,6 +241,7 @@ export default {
 
 .plan-svg {
   width: 100%;
+  max-width: 320px;
   height: auto;
   display: block;
 }
@@ -253,10 +261,8 @@ export default {
 /* jonction beige couloir / salle de bain */
 .beige-bridge { fill: #f3ece2; }
 
-/* porte d'entrée */
-.entry-cut { stroke: #ffffff; stroke-width: 4; }
-.entry-leaf { stroke: #c2724e; stroke-width: 2.4; stroke-linecap: round; }
-.entry-arc { fill: none; stroke: #c2724e; stroke-width: 1.6; }
+/* porte d'entrée : simple trou dans le mur */
+.entry-cut { stroke: #f3ece2; stroke-width: 5; }
 
 /* pièces cliquables */
 .room { cursor: pointer; }
@@ -266,6 +272,9 @@ export default {
 }
 .room:hover .room-fill { fill: #f6ddd1; }
 .room.is-active .room-fill { fill: #f6ddd1; }
+.room--entry .room-fill { fill: #f3ece2; }
+.room--entry:hover .room-fill { fill: #ece0d2; }
+.room--entry.is-active .room-fill { fill: #f3ece2; }
 
 .nav-word {
   font-family: 'Fraunces', serif;
@@ -309,9 +318,9 @@ export default {
 .room--static .room-sub { fill: #b3aaa0; }
 .corridor-label {
   font-family: 'Inter', sans-serif;
-  font-size: 8px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  font-style: italic;
+  font-size: 9px;
+  letter-spacing: 0.08em;
   fill: #b3aaa0;
 }
 
