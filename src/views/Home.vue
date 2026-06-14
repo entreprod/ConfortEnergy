@@ -281,6 +281,27 @@ export default {
 .cta-sub { color: rgba(255,255,255,0.8); font-size: 1.15rem; max-width: 540px; }
 
 @media (max-width: 600px) {
+  .hero-content {
+    padding-top: 88px;
+    padding-bottom: 70px;
+  }
+  .hero-eyebrow {
+    font-size: 0.66rem;
+    letter-spacing: 0.2em;
+    margin-bottom: 16px;
+  }
+  .hero-title {
+    font-size: 2.15rem;
+    line-height: 1.12;
+    margin-bottom: 18px;
+  }
+  .hero-sub {
+    font-size: 1.02rem;
+    line-height: 1.55;
+    margin-bottom: 28px;
+    max-width: 380px;
+  }
+  .hero-scroll { bottom: calc(18px + env(safe-area-inset-bottom)); }
   .hero-cta .v-btn { width: 100%; margin-right: 0 !important; }
   .stat-num { font-size: 2.4rem; }
   .section-title { font-size: 1.85rem; }
