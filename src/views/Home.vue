@@ -22,7 +22,10 @@
         </div>
       </v-container>
       <a href="#stats" class="hero-scroll" aria-label="Défiler vers le bas">
-        <span class="hero-scroll-dot"></span>
+        <svg class="hero-chevrons" viewBox="0 0 24 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path class="chev chev-1" d="M4 4 L12 12 L20 4" />
+          <path class="chev chev-2" d="M4 12 L12 20 L20 12" />
+        </svg>
       </a>
     </section>
 
@@ -228,29 +231,33 @@ export default {
 }
 .hero-scroll {
   position: absolute;
-  bottom: 26px;
+  bottom: 30px;
   left: 50%;
   transform: translateX(-50%);
-  width: 26px;
-  height: 42px;
-  border: 2px solid rgba(255, 255, 255, 0.45);
-  border-radius: 14px;
-  display: flex;
-  justify-content: center;
   z-index: 1;
+  line-height: 0;
 }
-.hero-scroll-dot {
-  width: 4px;
-  height: 8px;
-  margin-top: 7px;
-  border-radius: 4px;
-  background: #fff;
-  animation: heroScroll 1.6s ease-in-out infinite;
+.hero-chevrons {
+  width: 30px;
+  height: 32px;
+  display: block;
+  animation: chevDrop 1.6s ease-in-out infinite;
 }
-@keyframes heroScroll {
-  0% { opacity: 0; transform: translateY(-4px); }
-  40% { opacity: 1; }
-  100% { opacity: 0; transform: translateY(12px); }
+.hero-chevrons .chev {
+  stroke: #C2724E;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.chev-1 { animation: chevFlow 1.6s ease-in-out infinite; }
+.chev-2 { animation: chevFlow 1.6s ease-in-out infinite 0.22s; }
+@keyframes chevDrop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+@keyframes chevFlow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
 }
 
 /* ---------- STATS ---------- */
