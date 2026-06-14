@@ -62,15 +62,16 @@
             <!-- entrée | salon : large ouverture entre x28 et x112 -->
             <line x1="8" y1="72" x2="28" y2="72" />
             <line x1="112" y1="72" x2="132" y2="72" />
-            <!-- gauche | couloir : passage entrée->couloir entre y28 et y58 -->
-            <line x1="132" y1="8" x2="132" y2="28" />
-            <line x1="132" y1="58" x2="132" y2="356" />
-            <!-- couloir | pièces de droite : 3 portes -->
+            <!-- entrée largement ouverte sur le couloir (petit jambage en haut) -->
+            <line x1="132" y1="8" x2="132" y2="20" />
+            <line x1="132" y1="73" x2="132" y2="356" />
+            <!-- couloir | cuisine (porte) puis bas de cuisine -->
             <line x1="168" y1="8" x2="168" y2="48" />
-            <line x1="168" y1="82" x2="168" y2="150" />
-            <line x1="168" y1="184" x2="168" y2="268" />
+            <line x1="168" y1="82" x2="168" y2="130" />
+            <!-- couloir | chambre (porte) -->
+            <line x1="168" y1="228" x2="168" y2="268" />
             <line x1="168" y1="302" x2="168" y2="356" />
-            <!-- cuisine | salle de bain | chambre -->
+            <!-- séparations horizontales (cuisine | sdb | chambre) -->
             <line x1="168" y1="130" x2="292" y2="130" />
             <line x1="168" y1="228" x2="292" y2="228" />
           </g>
@@ -79,18 +80,6 @@
           <g class="jamb">
             <line x1="28" y1="72" x2="28" y2="80" />
             <line x1="112" y1="72" x2="112" y2="80" />
-          </g>
-
-          <!-- portes battantes (cuisine, salle de bain, chambre) -->
-          <g class="doors">
-            <path d="M168,82 A34,34 0 0 0 202,48" />
-            <path d="M168,184 A34,34 0 0 0 202,150" />
-            <path d="M168,302 A34,34 0 0 0 202,268" />
-          </g>
-
-          <!-- porte d'entrée (accent) -->
-          <g class="door-main">
-            <path d="M40,44 A36,36 0 0 0 76,8" />
           </g>
 
           <!-- couloir (décor, non cliquable) -->
@@ -106,12 +95,15 @@
             <text class="room-sub" x="230" y="196" text-anchor="middle">salle de bain</text>
           </g>
 
+          <!-- jonction beige : couloir et salle de bain en continu (aucun trait blanc) -->
+          <rect class="beige-bridge" x="164" y="131" width="8" height="96" />
+
           <!-- ACCUEIL — entrée -->
           <g class="room" :class="{ 'is-active': isActive('/') }" @click="go('/')">
             <rect class="room-fill" x="9" y="9" width="122" height="62" />
-            <text class="room-glyph" x="88" y="34" text-anchor="middle">&#xF06A1;</text>
-            <text class="nav-word" x="88" y="52" text-anchor="middle">Accueil</text>
-            <text class="room-sub" x="88" y="64" text-anchor="middle">entrée</text>
+            <text class="room-glyph" x="70" y="31" text-anchor="middle">&#xF06A1;</text>
+            <text class="nav-word" x="70" y="49" text-anchor="middle">Accueil</text>
+            <text class="room-sub" x="70" y="61" text-anchor="middle">entrée</text>
           </g>
 
           <!-- RÉALISATIONS — salon -->
@@ -249,28 +241,8 @@ export default {
   stroke-linecap: round;
 }
 
-/* portes */
-.doors rect { fill: #ffffff; }
-.doors path {
-  fill: none;
-  stroke: #ddd3c7;
-  stroke-width: 1.1;
-}
-.door-main rect { fill: #faf6f0; }
-.door-main path {
-  fill: none;
-  stroke: #c2724e;
-  stroke-width: 1.6;
-}
-
-/* meubles */
-.furniture rect,
-.furniture circle,
-.furniture line {
-  fill: none;
-  stroke: #e3dacf;
-  stroke-width: 1.4;
-}
+/* jonction beige couloir / salle de bain */
+.beige-bridge { fill: #f3ece2; }
 
 /* pièces cliquables */
 .room { cursor: pointer; }
