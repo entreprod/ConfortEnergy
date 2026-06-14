@@ -200,9 +200,9 @@ export default {
 
 /* ---------- Menu plan de maison ---------- */
 .plan-card {
-  background: #faf6f0;
+  position: relative;
+  background: #ffffff;
   min-height: 100vh;
-  padding: 14px 16px 28px;
   display: flex;
   flex-direction: column;
 }
@@ -211,6 +211,7 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 0 16px;
 }
 .plan-stage-inner {
   display: flex;
@@ -219,10 +220,15 @@ export default {
   width: 100%;
 }
 .plan-head {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 8px;
+  padding: 14px 16px;
 }
 .plan-brand {
   cursor: pointer;
