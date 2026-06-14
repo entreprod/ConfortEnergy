@@ -123,6 +123,9 @@ export default {
   box-shadow: 0 24px 60px rgba(43, 39, 36, 0.10);
 }
 @media (max-width: 600px) {
-  .page-title { font-size: 2.2rem; }
+  .page-head { padding-top: 24px; }
+  .page-title { font-size: 2.1rem; }
+  .page-lead { font-size: 1.02rem; }
+  .info-title { font-size: 1.6rem; }
 }
 </style>

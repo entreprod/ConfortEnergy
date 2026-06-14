@@ -14,7 +14,7 @@
               vos espaces en lieux beaux, sains et économes en énergie —
               de la première esquisse jusqu'à la dernière finition.
             </p>
-            <div class="d-flex flex-wrap" v-reveal>
+            <div class="d-flex flex-wrap hero-cta" v-reveal>
               <v-btn x-large depressed rounded color="primary" class="text-none font-weight-bold mr-4 mb-3 px-7" to="/contact">
                 Demander un devis
               </v-btn>
@@ -54,7 +54,7 @@
     </section>
 
     <!-- SERVICES -->
-    <section class="py-16 sand-bg">
+    <section class="py-10 py-md-16 sand-bg">
       <v-container>
         <div class="text-center mb-12" v-reveal>
           <div class="eyebrow accent--text mb-3">Ce que nous faisons</div>
@@ -81,7 +81,7 @@
     </section>
 
     <!-- PROCESS -->
-    <section class="py-16 lin-bg">
+    <section class="py-10 py-md-16 lin-bg">
       <v-container>
         <div class="text-center mb-12" v-reveal>
           <div class="eyebrow accent--text mb-3">Notre méthode</div>
@@ -100,7 +100,7 @@
     </section>
 
     <!-- REALISATIONS PREVIEW -->
-    <section class="py-16 sand-bg">
+    <section class="py-10 py-md-16 sand-bg">
       <v-container>
         <v-row align="end" class="mb-8">
           <v-col cols="12" md="8" v-reveal>
@@ -140,7 +140,7 @@
 
     <!-- CTA -->
     <section class="cta">
-      <v-container class="py-16 text-center">
+      <v-container class="py-12 py-md-16 text-center">
         <h2 class="display-font cta-title white--text mb-4" v-reveal>
           Et si on parlait de votre projet ?
         </h2>
@@ -180,7 +180,7 @@ export default {
 </script>
 
 <style scoped>
-.hero { padding-top: 90px; }
+.hero { padding-top: 64px; }
 .hero-title { font-size: 3.5rem; line-height: 1.06; font-weight: 600; }
 .hero-sub { font-size: 1.18rem; line-height: 1.6; color: #5d564f; max-width: 520px; }
 .stat-label { font-size: 0.82rem; color: #8a8178; }
@@ -194,9 +194,19 @@ export default {
 .cta { background: #204f55; }
 .cta-title { font-size: 2.6rem; font-weight: 600; }
 .cta-sub { color: rgba(255,255,255,0.8); font-size: 1.15rem; max-width: 540px; }
+@media (max-width: 960px) {
+  .hero { padding-top: 8px; }
+}
 @media (max-width: 600px) {
-  .hero-title { font-size: 2.4rem; }
-  .section-title { font-size: 2rem; }
-  .cta-title { font-size: 1.9rem; }
+  .hero { padding-top: 0; }
+  .hero-title { font-size: 2.3rem; }
+  .hero-sub { font-size: 1.05rem; }
+  .section-title { font-size: 1.85rem; }
+  .cta-title { font-size: 1.75rem; }
+  .cta-sub { font-size: 1.02rem; }
+  .hero-cta { flex-direction: column; align-items: stretch; }
+  .hero-cta .v-btn { width: 100%; margin-right: 0 !important; }
+  .hero-stats { justify-content: space-between; }
+  .hero-stats > div { margin-right: 0 !important; }
 }
 </style>

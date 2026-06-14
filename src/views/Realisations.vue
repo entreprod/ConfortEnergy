@@ -13,7 +13,7 @@
 
     <section class="py-12 py-md-16 lin-bg">
       <v-container>
-        <div v-for="(p, i) in projects" :key="p.title" class="mb-16" v-reveal>
+        <div v-for="(p, i) in projects" :key="p.title" class="mb-10 mb-md-16" v-reveal>
           <v-row align="center" :class="{ 'flex-md-row-reverse': i % 2 === 1 }">
             <v-col cols="12" md="7">
               <BeforeAfter
@@ -23,7 +23,7 @@
                 :after-alt="p.title + ' après rénovation par Confort Energy'"
               />
             </v-col>
-            <v-col cols="12" md="5" :class="i % 2 === 1 ? 'pr-md-10' : 'pl-md-10'">
+            <v-col cols="12" md="5" class="mt-6 mt-md-0" :class="i % 2 === 1 ? 'pr-md-10' : 'pl-md-10'">
               <div class="eyebrow accent--text mb-3">{{ p.tag }}</div>
               <h2 class="display-font project-title secondary--text mb-4">{{ p.title }}</h2>
               <p class="body-muted mb-5">{{ p.text }}</p>
@@ -100,7 +100,10 @@ export default {
 .cta { background: #204f55; }
 .cta-title { font-size: 2.4rem; font-weight: 600; }
 @media (max-width: 600px) {
-  .page-title { font-size: 2.2rem; }
-  .project-title { font-size: 1.7rem; }
+  .page-head { padding-top: 24px; }
+  .page-title { font-size: 2.1rem; }
+  .page-lead { font-size: 1.02rem; }
+  .project-title { font-size: 1.6rem; }
+  .body-muted { font-size: 1rem; }
 }
 </style>
