@@ -12,7 +12,7 @@
           contain
           :src="require('../assets/logoce2.png')"
           transition="scale-transition"
-          width="150"
+          width="110"
         />
       </div>
 
