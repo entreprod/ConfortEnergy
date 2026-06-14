@@ -21,12 +21,51 @@
           </v-btn>
         </div>
       </v-container>
-      <a href="#stats" class="hero-scroll" aria-label="Défiler vers le bas">
+      <a href="#decouvrir" class="hero-scroll" aria-label="Défiler vers le bas">
         <svg class="hero-chevrons" viewBox="0 0 24 26" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path class="chev chev-1" d="M4 4 L12 12 L20 4" />
           <path class="chev chev-2" d="M4 12 L12 20 L20 12" />
         </svg>
       </a>
+    </section>
+
+    <!-- AVANT / APRÈS (juste après le hero) -->
+    <section id="decouvrir" class="py-10 py-md-16 sand-bg">
+      <v-container>
+        <v-row align="end" class="mb-8">
+          <v-col cols="12" md="8" v-reveal>
+            <div class="eyebrow accent--text mb-3">Avant / Après</div>
+            <h2 class="display-font section-title secondary--text mb-0">Des transformations qui parlent</h2>
+          </v-col>
+          <v-col cols="12" md="4" class="text-md-right" v-reveal>
+            <v-btn outlined rounded color="primary" class="text-none font-weight-bold" to="/realisations">
+              Toutes les réalisations
+            </v-btn>
+          </v-col>
+        </v-row>
+        <v-row>
+          <v-col cols="12" md="6" v-reveal>
+            <BeforeAfter
+              :before="require('../assets/rooms/cuisine-avant.svg')"
+              :after="require('../assets/rooms/cuisine-apres.svg')"
+              before-alt="Cuisine avant rénovation, état initial daté"
+              after-alt="Cuisine ouverte après rénovation par Confort Energy"
+            />
+            <div class="display-font text-h6 font-weight-bold secondary--text mt-4">Cuisine ouverte</div>
+            <div class="body-muted">Réagencement, mobilier sur-mesure &amp; éclairage</div>
+          </v-col>
+          <v-col cols="12" md="6" v-reveal>
+            <BeforeAfter
+              :before="require('../assets/rooms/sdb-avant.svg')"
+              :after="require('../assets/rooms/sdb-apres.svg')"
+              before-alt="Salle de bain avant rénovation, état initial"
+              after-alt="Salle de bain esprit spa après rénovation par Confort Energy"
+            />
+            <div class="display-font text-h6 font-weight-bold secondary--text mt-4">Salle de bain</div>
+            <div class="body-muted">Carrelage, sanitaires &amp; ambiance spa</div>
+          </v-col>
+        </v-row>
+      </v-container>
     </section>
 
     <!-- STATS -->
@@ -82,45 +121,6 @@
               <h3 class="display-font text-h6 font-weight-bold secondary--text mb-2">{{ step.title }}</h3>
               <p class="body-muted mb-0">{{ step.text }}</p>
             </div>
-          </v-col>
-        </v-row>
-      </v-container>
-    </section>
-
-    <!-- REALISATIONS PREVIEW -->
-    <section class="py-10 py-md-16 sand-bg">
-      <v-container>
-        <v-row align="end" class="mb-8">
-          <v-col cols="12" md="8" v-reveal>
-            <div class="eyebrow accent--text mb-3">Avant / Après</div>
-            <h2 class="display-font section-title secondary--text mb-0">Des transformations qui parlent</h2>
-          </v-col>
-          <v-col cols="12" md="4" class="text-md-right" v-reveal>
-            <v-btn outlined rounded color="primary" class="text-none font-weight-bold" to="/realisations">
-              Toutes les réalisations
-            </v-btn>
-          </v-col>
-        </v-row>
-        <v-row>
-          <v-col cols="12" md="6" v-reveal>
-            <BeforeAfter
-              :before="require('../assets/rooms/cuisine-avant.svg')"
-              :after="require('../assets/rooms/cuisine-apres.svg')"
-              before-alt="Cuisine avant rénovation"
-              after-alt="Cuisine après rénovation par Confort Energy"
-            />
-            <div class="display-font text-h6 font-weight-bold secondary--text mt-4">Cuisine ouverte</div>
-            <div class="body-muted">Réagencement, mobilier sur-mesure &amp; éclairage</div>
-          </v-col>
-          <v-col cols="12" md="6" v-reveal>
-            <BeforeAfter
-              :before="require('../assets/rooms/sdb-avant.svg')"
-              :after="require('../assets/rooms/sdb-apres.svg')"
-              before-alt="Salle de bain avant rénovation"
-              after-alt="Salle de bain après rénovation par Confort Energy"
-            />
-            <div class="display-font text-h6 font-weight-bold secondary--text mt-4">Salle de bain</div>
-            <div class="body-muted">Carrelage, sanitaires &amp; ambiance spa</div>
           </v-col>
         </v-row>
       </v-container>
