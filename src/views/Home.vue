@@ -208,22 +208,22 @@ export default {
   font-size: 0.78rem;
   font-weight: 600;
   color: #e7b89e;
-  margin-bottom: 24px;
+  margin-bottom: 30px;
 }
 .hero-title {
   font-size: clamp(2.5rem, 7vw, 4.6rem);
-  line-height: 1.05;
+  line-height: 1.08;
   font-weight: 600;
   letter-spacing: -0.01em;
-  margin-bottom: 26px;
+  margin: 0 auto 34px;
   text-shadow: 0 2px 30px rgba(0, 0, 0, 0.25);
 }
 .hero-sub {
   font-size: clamp(1.05rem, 2.4vw, 1.3rem);
   line-height: 1.6;
   color: rgba(255, 255, 255, 0.82);
-  max-width: 600px;
-  margin-bottom: 38px;
+  max-width: 560px;
+  margin: 0 auto 46px;
 }
 .hero-ghost {
   color: #fff !important;
@@ -288,18 +288,19 @@ export default {
   .hero-eyebrow {
     font-size: 0.66rem;
     letter-spacing: 0.2em;
-    margin-bottom: 16px;
+    margin-bottom: 28px;
   }
   .hero-title {
-    font-size: 2.15rem;
-    line-height: 1.12;
-    margin-bottom: 18px;
+    font-size: 2.1rem;
+    line-height: 1.16;
+    margin: 0 auto 32px;
+    max-width: 290px;
   }
   .hero-sub {
-    font-size: 1.02rem;
-    line-height: 1.55;
-    margin-bottom: 28px;
-    max-width: 380px;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    margin: 0 auto 40px;
+    max-width: 330px;
   }
   .hero-scroll { bottom: calc(18px + env(safe-area-inset-bottom)); }
   .hero-cta .v-btn { width: 100%; margin-right: 0 !important; }

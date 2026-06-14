@@ -47,7 +47,7 @@
           <div class="plan-brand" @click="go('/')">
             <v-img alt="Logo Confort Energy" contain :src="require('../assets/logoce2.png')" width="118" />
           </div>
-          <v-btn icon small class="plan-close" aria-label="Fermer le menu" @click="menu = false">
+          <v-btn icon class="plan-close" aria-label="Fermer le menu" @click="menu = false">
             <v-icon>mdi-close</v-icon>
           </v-btn>
         </div>
@@ -228,15 +228,15 @@ export default {
   animation: planReveal 0.55s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 @keyframes planReveal {
-  from { clip-path: circle(0% at calc(100% - 40px) 39px); }
-  to   { clip-path: circle(150% at calc(100% - 40px) 39px); }
+  from { clip-path: circle(0% at calc(100% - 34px) 39px); }
+  to   { clip-path: circle(150% at calc(100% - 34px) 39px); }
 }
 .plan-stage {
   flex: 1 1 auto;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 16px;
+  padding: 0 16px 10vh;
 }
 .plan-stage-inner {
   display: flex;
@@ -281,7 +281,19 @@ export default {
   text-align: center;
   margin-bottom: 28px;
 }
-.plan-close { color: #8a8178 !important; }
+.plan-close {
+  color: #2b2724 !important;
+  animation: closeSpin 0.45s 0.22s both cubic-bezier(0.4, 0, 0.2, 1);
+}
+.plan-close.v-btn--icon {
+  width: 48px;
+  height: 48px;
+}
+.plan-close::before { opacity: 0 !important; }
+@keyframes closeSpin {
+  from { opacity: 0; transform: rotate(-90deg) scale(0.5); }
+  to   { opacity: 1; transform: rotate(0) scale(1); }
+}
 
 .plan-svg {
   width: 100%;
