@@ -53,78 +53,85 @@
           </v-btn>
         </div>
 
-        <svg class="plan-svg" viewBox="0 0 300 360" xmlns="http://www.w3.org/2000/svg" role="navigation" aria-label="Plan de navigation">
+        <svg class="plan-svg" viewBox="0 0 300 364" xmlns="http://www.w3.org/2000/svg" role="navigation" aria-label="Plan de navigation">
           <!-- mur extérieur -->
-          <rect x="8" y="8" width="284" height="344" rx="6" class="wall-outer" />
+          <rect x="8" y="8" width="284" height="348" rx="6" class="wall-outer" />
 
           <!-- cloisons -->
           <g class="wall-inner">
-            <line x1="8" y1="70" x2="292" y2="70" />
-            <line x1="165" y1="70" x2="165" y2="240" />
-            <line x1="165" y1="160" x2="292" y2="160" />
-            <line x1="8" y1="240" x2="292" y2="240" />
+            <line x1="8" y1="66" x2="132" y2="66" />
+            <line x1="132" y1="66" x2="132" y2="356" />
+            <line x1="168" y1="8" x2="168" y2="356" />
+            <line x1="168" y1="130" x2="292" y2="130" />
+            <line x1="168" y1="230" x2="292" y2="230" />
           </g>
 
           <!-- portes (ouvertures + arcs) -->
           <g class="doors">
-            <rect x="51" y="67" width="34" height="6" />
-            <rect x="201" y="67" width="34" height="6" />
-            <rect x="76" y="237" width="34" height="6" />
-            <rect x="196" y="157" width="30" height="6" />
-            <path d="M55,100 A30,30 0 0 1 85,70" />
-            <path d="M235,100 A30,30 0 0 0 205,70" />
-            <path d="M80,270 A30,30 0 0 1 110,240" />
-            <path d="M200,185 A25,25 0 0 1 225,160" />
+            <rect x="40" y="63" width="36" height="6" />
+            <rect x="165" y="88" width="6" height="34" />
+            <rect x="165" y="280" width="6" height="34" />
+            <rect x="226" y="227" width="34" height="6" />
+            <path d="M40,102 A36,36 0 0 1 76,66" />
+            <path d="M168,122 A34,34 0 0 0 202,88" />
+            <path d="M168,314 A34,34 0 0 0 202,280" />
+            <path d="M260,230 A34,34 0 0 1 226,264" />
           </g>
 
           <!-- porte d'entrée (accent) -->
           <g class="door-main">
-            <rect x="135" y="5" width="34" height="6" />
-            <path d="M139,8 L139,35 M139,35 A27,27 0 0 1 166,8" />
+            <rect x="40" y="5" width="36" height="6" />
+            <path d="M40,44 A36,36 0 0 0 76,8" />
           </g>
 
-          <!-- pièce décorative : salle de bain (non cliquable) -->
+          <!-- couloir (décor, non cliquable) -->
           <g class="room room--static">
-            <rect class="room-fill" x="166" y="161" width="125" height="78" />
-            <text class="room-sub" x="228" y="204" text-anchor="middle">salle de bain</text>
+            <rect class="room-fill" x="133" y="67" width="34" height="288" />
+            <text class="corridor-label" x="150" y="214" text-anchor="middle" transform="rotate(-90 150 214)">couloir</text>
+          </g>
+
+          <!-- salle de bain (décor, non cliquable) -->
+          <g class="room room--static">
+            <rect class="room-fill" x="169" y="131" width="122" height="98" />
+            <text class="room-sub" x="230" y="183" text-anchor="middle">salle de bain</text>
           </g>
 
           <!-- ACCUEIL — entrée -->
           <g class="room" :class="{ 'is-active': isActive('/') }" @click="go('/')">
-            <rect class="room-fill" x="9" y="9" width="282" height="60" />
-            <path class="room-icon" d="M150,17 l-8,7 v10 h16 v-10 z M142,24 v10 M158,24 v10" />
-            <text class="nav-word" x="150" y="50" text-anchor="middle">Accueil</text>
-            <text class="room-sub" x="150" y="61" text-anchor="middle">entrée</text>
+            <rect class="room-fill" x="9" y="9" width="158" height="56" />
+            <path class="room-icon" d="M88,15 l-8,7 v10 h16 v-10 z M80,22 v10 M96,22 v10" />
+            <text class="nav-word" x="88" y="44" text-anchor="middle">Accueil</text>
+            <text class="room-sub" x="88" y="56" text-anchor="middle">entrée</text>
           </g>
 
           <!-- RÉALISATIONS — salon -->
           <g class="room" :class="{ 'is-active': isActive('/realisations') }" @click="go('/realisations')">
-            <rect class="room-fill" x="9" y="71" width="155" height="168" />
-            <path class="room-icon" d="M71,98 h30 v22 h-30 z M71,114 l9,-8 6,5 7,-7 8,8 v6 h-30 z M94,104 a3,3 0 1 0 0.1,0" />
-            <text class="nav-word" x="86" y="138" text-anchor="middle">Réalisations</text>
-            <text class="room-sub" x="86" y="151" text-anchor="middle">salon</text>
+            <rect class="room-fill" x="9" y="67" width="122" height="288" />
+            <path class="room-icon" d="M55,176 h30 v22 h-30 z M55,192 l9,-8 6,5 7,-7 8,8 v6 h-30 z M78,182 a3,3 0 1 0 0.1,0" />
+            <text class="nav-word" x="70" y="216" text-anchor="middle">Réalisations</text>
+            <text class="room-sub" x="70" y="229" text-anchor="middle">salon</text>
           </g>
 
           <!-- SERVICES — cuisine -->
           <g class="room" :class="{ 'is-active': isActive('/services') }" @click="go('/services')">
-            <rect class="room-fill" x="166" y="71" width="125" height="88" />
-            <path class="room-icon" d="M221,100 v8 M224,100 v8 M227,100 v8 M224,108 v12 M235,100 q6,4 0,15 l0,5" />
-            <text class="nav-word" x="228" y="132" text-anchor="middle">Services</text>
-            <text class="room-sub" x="228" y="145" text-anchor="middle">cuisine</text>
+            <rect class="room-fill" x="169" y="9" width="122" height="120" />
+            <path class="room-icon" d="M223,46 v8 M226,46 v8 M229,46 v8 M226,54 v12 M237,46 q6,4 0,15 l0,5" />
+            <text class="nav-word" x="230" y="78" text-anchor="middle">Services</text>
+            <text class="room-sub" x="230" y="91" text-anchor="middle">cuisine</text>
           </g>
 
           <!-- CONTACT — chambre -->
           <g class="room" :class="{ 'is-active': isActive('/contact') }" @click="go('/contact')">
-            <rect class="room-fill" x="9" y="241" width="282" height="110" />
-            <path class="room-icon" d="M92,278 h26 v17 h-26 z M92,278 l13,10 13,-10" />
-            <text class="nav-word" x="105" y="312" text-anchor="middle">Contact</text>
-            <text class="room-sub" x="105" y="325" text-anchor="middle">chambre</text>
+            <rect class="room-fill" x="169" y="231" width="122" height="124" />
+            <path class="room-icon" d="M217,270 h26 v17 h-26 z M217,270 l13,10 13,-10" />
+            <text class="nav-word" x="230" y="304" text-anchor="middle">Contact</text>
+            <text class="room-sub" x="230" y="316" text-anchor="middle">chambre</text>
           </g>
 
           <!-- boussole -->
           <g class="compass">
-            <text x="272" y="334" text-anchor="middle" class="compass-n">N</text>
-            <path d="M272,338 l-4,9 4,-3 4,3 z" />
+            <text x="28" y="342" text-anchor="middle" class="compass-n">N</text>
+            <path d="M28,346 l-4,9 4,-3 4,3 z" />
           </g>
         </svg>
       </div>
@@ -296,6 +303,13 @@ export default {
 .room--static { cursor: default; }
 .room--static .room-fill { fill: #f3ece2; }
 .room--static .room-sub { fill: #b3aaa0; }
+.corridor-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 8px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  fill: #b3aaa0;
+}
 
 /* boussole */
 .compass-n {
