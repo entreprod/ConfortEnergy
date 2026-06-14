@@ -137,12 +137,6 @@
           <g class="entry-door">
             <line class="entry-cut" x1="18" y1="8" x2="52" y2="8" />
           </g>
-
-          <!-- boussole -->
-          <g class="compass">
-            <text x="28" y="342" text-anchor="middle" class="compass-n">N</text>
-            <path d="M28,346 l-4,9 4,-3 4,3 z" />
-          </g>
         </svg>
         </div>
       </div>
@@ -323,12 +317,4 @@ export default {
   letter-spacing: 0.08em;
   fill: #b3aaa0;
 }
-
-/* boussole */
-.compass-n {
-  font-family: 'Inter', sans-serif;
-  font-size: 8px;
-  fill: #8a8178;
-}
-.compass path { fill: #c2724e; }
 </style>
