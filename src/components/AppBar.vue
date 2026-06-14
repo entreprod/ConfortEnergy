@@ -3,14 +3,14 @@
     app
     flat
     height="78"
-    color="white"
-    :class="['nav', { 'nav--scrolled': scrolled }]"
+    :color="overHero ? 'transparent' : 'white'"
+    :class="['nav', { 'nav--scrolled': scrolled, 'nav--hero': overHero }]"
   >
     <router-link to="/" class="d-flex align-center">
       <v-img
         alt="Logo Confort Energy"
         contain
-        :src="require('../assets/logoce2.png')"
+        :src="logoSrc"
         width="118"
         class="shrink"
       />
@@ -30,19 +30,19 @@
       >
         {{ link.label }}
       </v-btn>
-      <v-btn to="/contact" depressed color="primary" class="text-none font-weight-bold ml-3 px-5" rounded>
+      <v-btn to="/contact" depressed :color="overHero ? 'accent' : 'primary'" class="text-none font-weight-bold ml-3 px-5" rounded>
         Devis gratuit
       </v-btn>
     </div>
 
     <!-- Déclencheur menu mobile -->
-    <v-btn icon color="secondary" class="d-flex d-md-none" aria-label="Ouvrir le menu" @click="menu = true">
+    <v-btn icon :color="overHero ? 'white' : 'secondary'" class="d-flex d-md-none nav-burger" aria-label="Ouvrir le menu" @click="menu = true">
       <v-icon>mdi-menu</v-icon>
     </v-btn>
 
     <!-- MENU « PLAN DE MAISON » -->
-    <v-dialog v-model="menu" fullscreen transition="dialog-bottom-transition">
-      <div class="plan-card">
+    <v-dialog v-model="menu" fullscreen transition="fade-transition">
+      <div class="plan-card" :key="menuKey">
         <div class="plan-head">
           <div class="plan-brand" @click="go('/')">
             <v-img alt="Logo Confort Energy" contain :src="require('../assets/logoce2.png')" width="118" />
@@ -152,6 +152,7 @@ export default {
   data: () => ({
     scrolled: false,
     menu: false,
+    menuKey: 0,
     links: [
       { label: 'Accueil', to: '/' },
       { label: 'Réalisations', to: '/realisations' },
@@ -159,6 +160,21 @@ export default {
       { label: 'Contact', to: '/contact' },
     ],
   }),
+  computed: {
+    overHero() {
+      return this.$route.path === '/' && !this.scrolled;
+    },
+    logoSrc() {
+      return this.overHero
+        ? require('../assets/logoce2-white.png')
+        : require('../assets/logoce2.png');
+    },
+  },
+  watch: {
+    menu(val) {
+      if (val) this.menuKey += 1;
+    },
+  },
   mounted() {
     this.onScroll();
     window.addEventListener('scroll', this.onScroll, { passive: true });
@@ -197,6 +213,10 @@ export default {
 .nav-link--active {
   color: #204f55 !important;
 }
+/* navbar au-dessus du hero sombre */
+.nav--hero { backdrop-filter: none; }
+.nav--hero .nav-link { color: #ffffff !important; }
+.nav--hero .nav-link--active { color: #e7b89e !important; }
 
 /* ---------- Menu plan de maison ---------- */
 .plan-card {
@@ -205,6 +225,11 @@ export default {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  animation: planReveal 0.55s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes planReveal {
+  from { clip-path: circle(0% at calc(100% - 40px) 39px); }
+  to   { clip-path: circle(150% at calc(100% - 40px) 39px); }
 }
 .plan-stage {
   flex: 1 1 auto;
@@ -218,6 +243,16 @@ export default {
   flex-direction: column;
   align-items: center;
   width: 100%;
+  animation: planFadeUp 0.6s 0.2s both cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes planFadeUp {
+  from { opacity: 0; transform: translateY(26px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.plan-head { animation: planHeadIn 0.5s 0.3s both ease-out; }
+@keyframes planHeadIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 .plan-head {
   position: absolute;

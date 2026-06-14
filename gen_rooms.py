@@ -7,13 +7,13 @@ os.makedirs(OUT, exist_ok=True)
 
 # ---- Palettes ----
 AFTER = dict(
-    wall="#ECDFCD", wallPanel="#E4D4BF", floor="#CBA67C", floorLine="#B98F61",
-    sofa="#C2724E", sofaShade="#AE6244", cushionA="#204F55", cushionB="#7E9479",
-    wood="#6B4F3A", woodLight="#8A6A4C", plantPot="#B5754E", plantA="#6E8B6A", plantB="#86A37E",
-    sky="#CFE4E6", frame="#204F55", frameB="#2B2724", rug="#E7D9C4", rugAccent="#204F55",
-    shade="#EFE3D2", metal="#C9A227", lightOn="#F6E7C9", tile="#E7D9C4",
-    counter="#6B4F3A", cabinet="#204F55", appliance="#E4D4BF",
-    tub="#FFFFFF", water="#CFE4E6", towel="#C2724E",
+    wall="#EBE2D3", wallPanel="#D9C6A9", floor="#C69A62", floorLine="#A87C49",
+    sofa="#BF6A42", sofaShade="#A35334", cushionA="#1F5057", cushionB="#869E6F",
+    wood="#6A4E39", woodLight="#8B6A4A", plantPot="#AE6843", plantA="#5C7E55", plantB="#88A77F",
+    sky="#C9E2E5", frame="#204F55", frameB="#2B2724", rug="#ECDFCB", rugAccent="#BF6A42",
+    shade="#F3E9D9", metal="#C49A3C", lightOn="#F8EACE", tile="#E8DAC5",
+    counter="#6A4E39", cabinet="#204F55", appliance="#E4D4BF",
+    tub="#FFFFFF", water="#C9E2E5", towel="#BF6A42",
 )
 BEFORE = dict(
     wall="#C6C4BE", wallPanel="#BCBAB3", floor="#A49F95", floorLine="#928D83",

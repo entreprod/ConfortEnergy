@@ -38,7 +38,7 @@
       <v-container class="py-16 text-center">
         <h2 class="display-font cta-title white--text mb-4" v-reveal>Un projet en tête ?</h2>
         <v-btn x-large depressed rounded color="white" class="text-none font-weight-bold primary--text px-8" to="/contact" v-reveal>
-          Parlons-en — devis gratuit
+          Parlons de votre projet
         </v-btn>
       </v-container>
     </section>

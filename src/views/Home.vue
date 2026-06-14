@@ -1,53 +1,38 @@
 <template>
   <div>
-    <!-- HERO -->
-    <section class="hero lin-bg">
-      <v-container class="py-12 py-md-16">
-        <v-row align="center">
-          <v-col cols="12" md="6" class="pr-md-10">
-            <div class="eyebrow accent--text mb-5" v-reveal>Votre confort, notre métier</div>
-            <h1 class="display-font hero-title secondary--text mb-6" v-reveal>
-              Donnez une nouvelle vie à votre intérieur
-            </h1>
-            <p class="hero-sub mb-8" v-reveal>
-              Rénovation, décoration et isolation. Confort Energy transforme
-              vos espaces en lieux beaux, sains et économes en énergie —
-              de la première esquisse jusqu'à la dernière finition.
-            </p>
-            <div class="d-flex flex-wrap hero-cta" v-reveal>
-              <v-btn x-large depressed rounded color="primary" class="text-none font-weight-bold mr-4 mb-3 px-7" to="/contact">
-                Demander un devis
-              </v-btn>
-              <v-btn x-large outlined rounded color="secondary" class="text-none font-weight-bold mb-3 px-7" to="/realisations">
-                Voir nos réalisations
-              </v-btn>
-            </div>
-            <div class="d-flex align-center mt-8 hero-stats" v-reveal>
-              <div class="mr-8">
-                <div class="display-font text-h4 font-weight-bold primary--text">15+</div>
-                <div class="stat-label">ans d'expérience</div>
-              </div>
-              <div class="mr-8">
-                <div class="display-font text-h4 font-weight-bold primary--text">200+</div>
-                <div class="stat-label">projets livrés</div>
-              </div>
-              <div>
-                <div class="display-font text-h4 font-weight-bold primary--text">100%</div>
-                <div class="stat-label">sur-mesure</div>
-              </div>
-            </div>
-          </v-col>
+    <!-- HERO plein écran -->
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <v-container class="hero-content text-center">
+        <div class="hero-eyebrow" v-reveal>Rénovation · Décoration · Isolation</div>
+        <h1 class="display-font hero-title" v-reveal>
+          Donnez une nouvelle vie<br class="d-none d-sm-block" /> à votre intérieur
+        </h1>
+        <p class="hero-sub mx-auto" v-reveal>
+          Confort Energy transforme vos espaces en lieux beaux, sains et
+          économes en énergie, de la première esquisse jusqu'à la dernière finition.
+        </p>
+        <div class="hero-cta d-flex flex-wrap justify-center" v-reveal>
+          <v-btn x-large depressed rounded color="accent" class="text-none font-weight-bold px-8 white--text mb-3 mr-sm-4" to="/contact">
+            Demander un devis
+          </v-btn>
+          <v-btn x-large outlined rounded class="text-none font-weight-bold px-8 mb-3 hero-ghost" to="/realisations">
+            Voir nos réalisations
+          </v-btn>
+        </div>
+      </v-container>
+      <a href="#stats" class="hero-scroll" aria-label="Défiler vers le bas">
+        <span class="hero-scroll-dot"></span>
+      </a>
+    </section>
 
-          <v-col cols="12" md="6" v-reveal>
-            <BeforeAfter
-              :before="require('../assets/rooms/salon-avant.svg')"
-              :after="require('../assets/rooms/salon-apres.svg')"
-              before-alt="Salon avant rénovation par Confort Energy"
-              after-alt="Salon après rénovation et décoration par Confort Energy"
-            />
-            <p class="text-center caption-muted mt-3">
-              Glissez le curseur — salon rénové &amp; redécoré
-            </p>
+    <!-- STATS -->
+    <section id="stats" class="stats-band">
+      <v-container>
+        <v-row>
+          <v-col v-for="s in stats" :key="s.label" cols="12" sm="4" class="text-center py-6 py-sm-3" v-reveal>
+            <div class="display-font stat-num primary--text">{{ s.num }}</div>
+            <div class="stat-label">{{ s.label }}</div>
           </v-col>
         </v-row>
       </v-container>
@@ -163,6 +148,11 @@ export default {
   name: 'Home',
   components: { BeforeAfter },
   data: () => ({
+    stats: [
+      { num: '15+', label: "ans d'expérience" },
+      { num: '200+', label: 'projets livrés' },
+      { num: '100%', label: 'sur-mesure' },
+    ],
     services: [
       { icon: 'mdi-sofa-outline', title: 'Décoration', text: 'Conception d\'ambiances, couleurs et mobilier sur-mesure.' },
       { icon: 'mdi-home-edit-outline', title: 'Rénovation', text: 'Pièces complètes, cloisons, sols et finitions soignées.' },
@@ -180,11 +170,99 @@ export default {
 </script>
 
 <style scoped>
-.hero { padding-top: 64px; }
-.hero-title { font-size: 3.5rem; line-height: 1.06; font-weight: 600; }
-.hero-sub { font-size: 1.18rem; line-height: 1.6; color: #5d564f; max-width: 520px; }
-.stat-label { font-size: 0.82rem; color: #8a8178; }
-.caption-muted { color: #8a8178; font-size: 0.86rem; }
+/* ---------- HERO ---------- */
+.hero {
+  position: relative;
+  margin-top: -78px;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(130% 90% at 50% -10%, rgba(194, 114, 78, 0.22) 0%, rgba(194, 114, 78, 0) 48%),
+    linear-gradient(168deg, #15373c 0%, #1d4a51 46%, #1c2c2c 100%);
+}
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 50% at 50% 118%, rgba(110, 139, 106, 0.20) 0%, rgba(110, 139, 106, 0) 70%);
+  pointer-events: none;
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 880px;
+  padding-top: 90px;
+  padding-bottom: 40px;
+}
+.hero-eyebrow {
+  font-family: 'Inter', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.34em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #e7b89e;
+  margin-bottom: 24px;
+}
+.hero-title {
+  font-size: clamp(2.5rem, 7vw, 4.6rem);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 26px;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.25);
+}
+.hero-sub {
+  font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 600px;
+  margin-bottom: 38px;
+}
+.hero-ghost {
+  color: #fff !important;
+  border-color: rgba(255, 255, 255, 0.55) !important;
+}
+.hero-scroll {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 26px;
+  height: 42px;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  border-radius: 14px;
+  display: flex;
+  justify-content: center;
+  z-index: 1;
+}
+.hero-scroll-dot {
+  width: 4px;
+  height: 8px;
+  margin-top: 7px;
+  border-radius: 4px;
+  background: #fff;
+  animation: heroScroll 1.6s ease-in-out infinite;
+}
+@keyframes heroScroll {
+  0% { opacity: 0; transform: translateY(-4px); }
+  40% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(12px); }
+}
+
+/* ---------- STATS ---------- */
+.stats-band {
+  background: #faf6f0;
+  border-bottom: 1px solid rgba(43, 39, 36, 0.06);
+  padding: 32px 0;
+}
+.stat-num { font-size: 2.8rem; font-weight: 700; line-height: 1; }
+.stat-label { font-size: 0.9rem; color: #8a8178; margin-top: 6px; }
+
+/* ---------- SECTIONS ---------- */
 .section-title { font-size: 2.6rem; font-weight: 600; }
 .body-muted { color: #6b645c; }
 .service { transition: transform 0.25s ease; }
@@ -194,19 +272,12 @@ export default {
 .cta { background: #204f55; }
 .cta-title { font-size: 2.6rem; font-weight: 600; }
 .cta-sub { color: rgba(255,255,255,0.8); font-size: 1.15rem; max-width: 540px; }
-@media (max-width: 960px) {
-  .hero { padding-top: 8px; }
-}
+
 @media (max-width: 600px) {
-  .hero { padding-top: 0; }
-  .hero-title { font-size: 2.3rem; }
-  .hero-sub { font-size: 1.05rem; }
+  .hero-cta .v-btn { width: 100%; margin-right: 0 !important; }
+  .stat-num { font-size: 2.4rem; }
   .section-title { font-size: 1.85rem; }
   .cta-title { font-size: 1.75rem; }
   .cta-sub { font-size: 1.02rem; }
-  .hero-cta { flex-direction: column; align-items: stretch; }
-  .hero-cta .v-btn { width: 100%; margin-right: 0 !important; }
-  .hero-stats { justify-content: space-between; }
-  .hero-stats > div { margin-right: 0 !important; }
 }
 </style>

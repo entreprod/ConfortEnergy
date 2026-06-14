@@ -32,9 +32,9 @@
       </v-row>
 
       <v-divider class="footer-divider my-6"></v-divider>
-      <div class="d-flex flex-column flex-sm-row justify-space-between align-center footer-muted">
-        <span>© {{ year }} Confort Energy — Tous droits réservés</span>
-        <span class="mt-2 mt-sm-0">Fait avec soin en France</span>
+      <div class="footer-legal text-center">
+        <div class="footer-copy">© {{ year }} Confort Energy — Tous droits réservés</div>
+        <div class="footer-credit">Développé par Entreprod</div>
       </div>
     </v-container>
   </v-footer>
@@ -64,4 +64,16 @@ export default {
 .footer-link:hover { color: #fff !important; }
 .footer-divider { border-color: rgba(255, 255, 255, 0.12) !important; }
 .footer-email { word-break: break-word; }
+.footer-legal { padding-top: 4px; }
+.footer-copy {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+}
+.footer-credit {
+  color: rgba(255, 255, 255, 0.34);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  margin-top: 3px;
+}
 </style>
