@@ -2,25 +2,33 @@
   <v-app>
     <AppBar/>
     <v-main>
-      <HelloWorld/>
+      <Hero/>
+      <Services/>
+      <Engagements/>
+      <Contact/>
     </v-main>
+    <AppFooter/>
   </v-app>
 </template>
 
 <script>
 import AppBar from './components/AppBar';
-import HelloWorld from './components/HelloWorld';
+import Hero from './components/Hero';
+import Services from './components/Services';
+import Engagements from './components/Engagements';
+import Contact from './components/Contact';
+import AppFooter from './components/AppFooter';
 
 export default {
   name: 'App',
 
   components: {
     AppBar,
-    HelloWorld,
+    Hero,
+    Services,
+    Engagements,
+    Contact,
+    AppFooter,
   },
-
-  data: () => ({
-    //
-  }),
 };
 </script>
