@@ -57,75 +57,85 @@
           <!-- mur extérieur -->
           <rect x="8" y="8" width="284" height="348" rx="6" class="wall-outer" />
 
-          <!-- cloisons -->
+          <!-- cloisons (segments = ouvertures laissées libres) -->
           <g class="wall-inner">
-            <line x1="8" y1="66" x2="132" y2="66" />
-            <line x1="132" y1="66" x2="132" y2="356" />
-            <line x1="168" y1="8" x2="168" y2="356" />
+            <!-- entrée | salon : large ouverture entre x28 et x112 -->
+            <line x1="8" y1="72" x2="28" y2="72" />
+            <line x1="112" y1="72" x2="132" y2="72" />
+            <!-- gauche | couloir : passage entrée->couloir entre y28 et y58 -->
+            <line x1="132" y1="8" x2="132" y2="28" />
+            <line x1="132" y1="58" x2="132" y2="356" />
+            <!-- couloir | pièces de droite : 3 portes -->
+            <line x1="168" y1="8" x2="168" y2="48" />
+            <line x1="168" y1="82" x2="168" y2="150" />
+            <line x1="168" y1="184" x2="168" y2="268" />
+            <line x1="168" y1="302" x2="168" y2="356" />
+            <!-- cuisine | salle de bain | chambre -->
             <line x1="168" y1="130" x2="292" y2="130" />
-            <line x1="168" y1="230" x2="292" y2="230" />
+            <line x1="168" y1="228" x2="292" y2="228" />
           </g>
 
-          <!-- portes (ouvertures + arcs) -->
+          <!-- jambages de la grande ouverture entrée/salon -->
+          <g class="jamb">
+            <line x1="28" y1="72" x2="28" y2="80" />
+            <line x1="112" y1="72" x2="112" y2="80" />
+          </g>
+
+          <!-- portes battantes (cuisine, salle de bain, chambre) -->
           <g class="doors">
-            <rect x="40" y="63" width="36" height="6" />
-            <rect x="165" y="88" width="6" height="34" />
-            <rect x="165" y="280" width="6" height="34" />
-            <rect x="226" y="227" width="34" height="6" />
-            <path d="M40,102 A36,36 0 0 1 76,66" />
-            <path d="M168,122 A34,34 0 0 0 202,88" />
-            <path d="M168,314 A34,34 0 0 0 202,280" />
-            <path d="M260,230 A34,34 0 0 1 226,264" />
+            <path d="M168,82 A34,34 0 0 0 202,48" />
+            <path d="M168,184 A34,34 0 0 0 202,150" />
+            <path d="M168,302 A34,34 0 0 0 202,268" />
           </g>
 
           <!-- porte d'entrée (accent) -->
           <g class="door-main">
-            <rect x="40" y="5" width="36" height="6" />
             <path d="M40,44 A36,36 0 0 0 76,8" />
           </g>
 
           <!-- couloir (décor, non cliquable) -->
           <g class="room room--static">
-            <rect class="room-fill" x="133" y="67" width="34" height="288" />
+            <rect class="room-fill" x="133" y="9" width="34" height="346" />
             <text class="corridor-label" x="150" y="214" text-anchor="middle" transform="rotate(-90 150 214)">couloir</text>
           </g>
 
           <!-- salle de bain (décor, non cliquable) -->
           <g class="room room--static">
-            <rect class="room-fill" x="169" y="131" width="122" height="98" />
-            <text class="room-sub" x="230" y="183" text-anchor="middle">salle de bain</text>
+            <rect class="room-fill" x="169" y="131" width="122" height="96" />
+            <text class="sdb-glyph" x="230" y="172" text-anchor="middle">&#xF09A0;</text>
+            <text class="room-sub" x="230" y="196" text-anchor="middle">salle de bain</text>
           </g>
 
           <!-- ACCUEIL — entrée -->
           <g class="room" :class="{ 'is-active': isActive('/') }" @click="go('/')">
-            <rect class="room-fill" x="9" y="9" width="158" height="56" />
-            <path class="room-icon" d="M88,15 l-8,7 v10 h16 v-10 z M80,22 v10 M96,22 v10" />
-            <text class="nav-word" x="88" y="44" text-anchor="middle">Accueil</text>
-            <text class="room-sub" x="88" y="56" text-anchor="middle">entrée</text>
+            <rect class="room-fill" x="9" y="9" width="122" height="62" />
+            <text class="room-glyph" x="88" y="34" text-anchor="middle">&#xF06A1;</text>
+            <text class="nav-word" x="88" y="52" text-anchor="middle">Accueil</text>
+            <text class="room-sub" x="88" y="64" text-anchor="middle">entrée</text>
           </g>
 
           <!-- RÉALISATIONS — salon -->
           <g class="room" :class="{ 'is-active': isActive('/realisations') }" @click="go('/realisations')">
-            <rect class="room-fill" x="9" y="67" width="122" height="288" />
-            <path class="room-icon" d="M55,176 h30 v22 h-30 z M55,192 l9,-8 6,5 7,-7 8,8 v6 h-30 z M78,182 a3,3 0 1 0 0.1,0" />
-            <text class="nav-word" x="70" y="216" text-anchor="middle">Réalisations</text>
-            <text class="room-sub" x="70" y="229" text-anchor="middle">salon</text>
+            <rect class="room-fill" x="9" y="73" width="122" height="282" />
+            <text class="room-glyph" x="70" y="196" text-anchor="middle">&#xF156D;</text>
+            <text class="nav-word" x="70" y="222" text-anchor="middle">Réalisations</text>
+            <text class="room-sub" x="70" y="235" text-anchor="middle">salon</text>
           </g>
 
           <!-- SERVICES — cuisine -->
           <g class="room" :class="{ 'is-active': isActive('/services') }" @click="go('/services')">
             <rect class="room-fill" x="169" y="9" width="122" height="120" />
-            <path class="room-icon" d="M223,46 v8 M226,46 v8 M229,46 v8 M226,54 v12 M237,46 q6,4 0,15 l0,5" />
-            <text class="nav-word" x="230" y="78" text-anchor="middle">Services</text>
-            <text class="room-sub" x="230" y="91" text-anchor="middle">cuisine</text>
+            <text class="room-glyph" x="230" y="62" text-anchor="middle">&#xF0A70;</text>
+            <text class="nav-word" x="230" y="88" text-anchor="middle">Services</text>
+            <text class="room-sub" x="230" y="101" text-anchor="middle">cuisine</text>
           </g>
 
           <!-- CONTACT — chambre -->
           <g class="room" :class="{ 'is-active': isActive('/contact') }" @click="go('/contact')">
-            <rect class="room-fill" x="169" y="231" width="122" height="124" />
-            <path class="room-icon" d="M217,270 h26 v17 h-26 z M217,270 l13,10 13,-10" />
-            <text class="nav-word" x="230" y="304" text-anchor="middle">Contact</text>
-            <text class="room-sub" x="230" y="316" text-anchor="middle">chambre</text>
+            <rect class="room-fill" x="169" y="229" width="122" height="126" />
+            <text class="room-glyph" x="230" y="290" text-anchor="middle">&#xF0099;</text>
+            <text class="nav-word" x="230" y="316" text-anchor="middle">Contact</text>
+            <text class="room-sub" x="230" y="328" text-anchor="middle">chambre</text>
           </g>
 
           <!-- boussole -->
@@ -288,16 +298,24 @@ export default {
   fill: #9a9189;
 }
 
-.room-icon {
-  fill: none;
-  stroke: #204f55;
-  stroke-width: 1.5;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-  transition: stroke 0.25s ease;
+.room-glyph {
+  font-family: 'Material Design Icons';
+  font-size: 23px;
+  fill: #204f55;
+  transition: fill 0.25s ease;
 }
-.room:hover .room-icon,
-.room.is-active .room-icon { stroke: #c2724e; }
+.room:hover .room-glyph,
+.room.is-active .room-glyph { fill: #c2724e; }
+.sdb-glyph {
+  font-family: 'Material Design Icons';
+  font-size: 16px;
+  fill: #bcb3a8;
+}
+.jamb line {
+  stroke: #204f55;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
 
 /* pièce décorative */
 .room--static { cursor: default; }
