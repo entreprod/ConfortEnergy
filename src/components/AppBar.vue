@@ -54,20 +54,22 @@
         </div>
 
         <svg class="plan-svg" viewBox="0 0 300 364" xmlns="http://www.w3.org/2000/svg" role="navigation" aria-label="Plan de navigation">
-          <!-- mur extérieur -->
-          <rect x="8" y="8" width="284" height="348" rx="6" class="wall-outer" />
+          <!-- mur extérieur (coins droits) -->
+          <rect x="8" y="8" width="284" height="348" class="wall-outer" />
 
           <!-- cloisons (segments = ouvertures laissées libres) -->
           <g class="wall-inner">
             <!-- entrée | salon : large ouverture entre x28 et x112 -->
             <line x1="8" y1="72" x2="28" y2="72" />
             <line x1="112" y1="72" x2="132" y2="72" />
-            <!-- entrée largement ouverte sur le couloir (petit jambage en haut) -->
-            <line x1="132" y1="8" x2="132" y2="20" />
+            <!-- salon | couloir (l'entrée, elle, reste ouverte sur le couloir) -->
             <line x1="132" y1="73" x2="132" y2="356" />
             <!-- couloir | cuisine (porte) puis bas de cuisine -->
             <line x1="168" y1="8" x2="168" y2="48" />
             <line x1="168" y1="82" x2="168" y2="130" />
+            <!-- couloir | salle de bain : murs + porte (y160-194) -->
+            <line x1="168" y1="130" x2="168" y2="160" />
+            <line x1="168" y1="194" x2="168" y2="228" />
             <!-- couloir | chambre (porte) -->
             <line x1="168" y1="228" x2="168" y2="268" />
             <line x1="168" y1="302" x2="168" y2="356" />
@@ -95,12 +97,12 @@
             <text class="room-sub" x="230" y="196" text-anchor="middle">salle de bain</text>
           </g>
 
-          <!-- jonction beige : couloir et salle de bain en continu (aucun trait blanc) -->
-          <rect class="beige-bridge" x="164" y="131" width="8" height="96" />
+          <!-- jonction beige : ouverture de porte couloir/sdb en beige (pas de barre blanche) -->
+          <rect class="beige-bridge" x="164" y="160" width="8" height="34" />
 
-          <!-- ACCUEIL — entrée -->
+          <!-- ACCUEIL — entrée (ouverte sur le couloir : le remplissage rejoint le couloir, sans barre blanche) -->
           <g class="room" :class="{ 'is-active': isActive('/') }" @click="go('/')">
-            <rect class="room-fill" x="9" y="9" width="122" height="62" />
+            <rect class="room-fill" x="9" y="9" width="125" height="62" />
             <text class="room-glyph" x="70" y="31" text-anchor="middle">&#xF06A1;</text>
             <text class="nav-word" x="70" y="49" text-anchor="middle">Accueil</text>
             <text class="room-sub" x="70" y="61" text-anchor="middle">entrée</text>
@@ -128,6 +130,13 @@
             <text class="room-glyph" x="230" y="290" text-anchor="middle">&#xF0099;</text>
             <text class="nav-word" x="230" y="316" text-anchor="middle">Contact</text>
             <text class="room-sub" x="230" y="328" text-anchor="middle">chambre</text>
+          </g>
+
+          <!-- porte d'entrée (sur le mur extérieur, accent terracotta) -->
+          <g class="entry-door">
+            <line class="entry-cut" x1="18" y1="8" x2="52" y2="8" />
+            <line class="entry-leaf" x1="18" y1="8" x2="18" y2="42" />
+            <path class="entry-arc" d="M18,42 A34,34 0 0 0 52,8" />
           </g>
 
           <!-- boussole -->
@@ -243,6 +252,11 @@ export default {
 
 /* jonction beige couloir / salle de bain */
 .beige-bridge { fill: #f3ece2; }
+
+/* porte d'entrée */
+.entry-cut { stroke: #ffffff; stroke-width: 4; }
+.entry-leaf { stroke: #c2724e; stroke-width: 2.4; stroke-linecap: round; }
+.entry-arc { fill: none; stroke: #c2724e; stroke-width: 1.6; }
 
 /* pièces cliquables */
 .room { cursor: pointer; }
