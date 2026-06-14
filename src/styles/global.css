@@ -1,0 +1,49 @@
+:root {
+  --lin: #FAF6F0;
+  --sand: #EFE7DC;
+  --charcoal: #2B2724;
+  --petrol: #204F55;
+  --clay: #C2724E;
+}
+
+html { scroll-behavior: smooth; }
+
+.v-application {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  background-color: var(--lin) !important;
+  color: var(--charcoal);
+  -webkit-font-smoothing: antialiased;
+}
+
+.v-application .display-font,
+.v-application h1.display-font,
+.v-application h2.display-font,
+.v-application h3.display-font {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif !important;
+  letter-spacing: -0.01em;
+  font-optical-sizing: auto;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.lin-bg { background-color: var(--lin); }
+.sand-bg { background-color: var(--sand); }
+
+/* Reveal on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Links reset */
+a { text-decoration: none; }

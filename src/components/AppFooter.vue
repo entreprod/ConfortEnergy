@@ -1,52 +1,66 @@
 <template>
-  <v-footer color="secondary" dark class="py-8">
+  <v-footer color="secondary" dark class="pt-12 pb-6">
     <v-container>
-      <v-row align="center">
-        <v-col cols="12" md="6" class="text-center text-md-left">
-          <div class="text-h6 font-weight-bold mb-1">Confort Energy</div>
-          <div class="footer-tagline">Rénovation &amp; Isolation du bâtiment</div>
+      <v-row>
+        <v-col cols="12" md="5" class="mb-6 mb-md-0">
+          <div class="display-font text-h5 font-weight-bold mb-2">Confort Energy</div>
+          <p class="footer-muted mb-4" style="max-width: 320px;">
+            Rénovation et décoration d'intérieur, isolation et rénovation
+            énergétique. Votre confort, notre métier.
+          </p>
+          <div class="eyebrow footer-muted">Zone d'intervention</div>
+          <div class="footer-muted">Île-de-France &amp; alentours</div>
         </v-col>
-        <v-col cols="12" md="6" class="text-center text-md-right">
-          <v-btn
-            v-for="link in links"
-            :key="link.href"
-            text
-            small
-            class="text-none footer-link"
-            :href="link.href"
-          >
-            {{ link.label }}
-          </v-btn>
-        </v-col>
-        <v-col cols="12">
-          <v-divider class="footer-divider my-4"></v-divider>
-          <div class="text-center footer-copy">
-            © {{ year }} Confort Energy — Tous droits réservés
+
+        <v-col cols="6" md="3">
+          <div class="eyebrow mb-3" style="color: #C2724E;">Navigation</div>
+          <div v-for="link in links" :key="link.to" class="mb-2">
+            <router-link :to="link.to" class="footer-link">{{ link.label }}</router-link>
           </div>
         </v-col>
+
+        <v-col cols="6" md="4">
+          <div class="eyebrow mb-3" style="color: #C2724E;">Contact</div>
+          <a href="mailto:contact@confortenergy.fr" class="footer-link d-block mb-2">
+            <v-icon small color="accent" class="mr-1">mdi-email-outline</v-icon>
+            contact@confortenergy.fr
+          </a>
+          <v-btn to="/contact" outlined small rounded class="text-none mt-2" color="white">
+            Demander un devis
+          </v-btn>
+        </v-col>
       </v-row>
+
+      <v-divider class="footer-divider my-6"></v-divider>
+      <div class="d-flex flex-column flex-sm-row justify-space-between align-center footer-muted">
+        <span>© {{ year }} Confort Energy — Tous droits réservés</span>
+        <span class="mt-2 mt-sm-0">Fait avec soin en France</span>
+      </div>
     </v-container>
   </v-footer>
 </template>
 
 <script>
-  export default {
-    name: 'AppFooter',
-    data: () => ({
-      year: new Date().getFullYear(),
-      links: [
-        { label: 'Accueil', href: '#accueil' },
-        { label: 'Services', href: '#services' },
-        { label: 'Pourquoi nous', href: '#engagements' },
-        { label: 'Contact', href: '#contact' },
-      ],
-    }),
-  }
+export default {
+  name: 'AppFooter',
+  data: () => ({
+    year: new Date().getFullYear(),
+    links: [
+      { label: 'Accueil', to: '/' },
+      { label: 'Réalisations', to: '/realisations' },
+      { label: 'Services', to: '/services' },
+      { label: 'Contact', to: '/contact' },
+    ],
+  }),
+};
 </script>
 
 <style scoped>
-  .footer-tagline { color: rgba(255, 255, 255, 0.7); }
-  .footer-link { color: rgba(255, 255, 255, 0.85) !important; }
-  .footer-divider { border-color: rgba(255, 255, 255, 0.15) !important; }
-  .footer-copy { color: rgba(255, 255, 255, 0.6); font-size: 0.85rem; }
+.footer-muted { color: rgba(255, 255, 255, 0.62); }
+.footer-link {
+  color: rgba(255, 255, 255, 0.85) !important;
+  transition: color 0.2s ease;
+}
+.footer-link:hover { color: #fff !important; }
+.footer-divider { border-color: rgba(255, 255, 255, 0.12) !important; }
 </style>

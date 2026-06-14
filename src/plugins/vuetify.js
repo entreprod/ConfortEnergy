@@ -10,9 +10,12 @@ export default new Vuetify({
         options: { customProperties: true },
         themes: {
             light: {
-                primary: '#204f55',   // pétrole de marque (la maison)
-                secondary: '#0d1b32', // marine de marque (le texte)
-                accent: '#204f55',
+                primary: '#204F55',    // pétrole de marque
+                secondary: '#2B2724',  // charbon chaleureux
+                accent: '#C2724E',     // terracotta
+                sand: '#EFE7DC',       // sable / lin clair
+                lin: '#FAF6F0',        // fond chaleureux
+                success: '#6E8B6A',
             },
         },
     },

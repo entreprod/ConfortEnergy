@@ -1,34 +1,19 @@
 <template>
   <v-app>
-    <AppBar/>
-    <v-main>
-      <Hero/>
-      <Services/>
-      <Engagements/>
-      <Contact/>
+    <AppBar />
+    <v-main class="lin-bg">
+      <router-view />
     </v-main>
-    <AppFooter/>
+    <AppFooter />
   </v-app>
 </template>
 
 <script>
 import AppBar from './components/AppBar';
-import Hero from './components/Hero';
-import Services from './components/Services';
-import Engagements from './components/Engagements';
-import Contact from './components/Contact';
 import AppFooter from './components/AppFooter';
 
 export default {
   name: 'App',
-
-  components: {
-    AppBar,
-    Hero,
-    Services,
-    Engagements,
-    Contact,
-    AppFooter,
-  },
+  components: { AppBar, AppFooter },
 };
 </script>
