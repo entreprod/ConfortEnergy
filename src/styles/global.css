@@ -6,7 +6,13 @@
   --clay: #C2724E;
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  /* réserve la gouttière de scrollbar en permanence : évite le décalage
+     des textes quand le menu plein écran verrouille le défilement */
+  scrollbar-gutter: stable;
+  overflow-x: hidden;
+}
 
 .v-application {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
