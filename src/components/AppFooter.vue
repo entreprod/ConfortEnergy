@@ -72,8 +72,8 @@ export default {
 }
 .footer-credit {
   color: rgba(255, 255, 255, 0.34);
-  font-size: 0.62rem;
-  letter-spacing: 0.04em;
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
   margin-top: 3px;
 }
 </style>
