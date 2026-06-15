@@ -10,7 +10,7 @@
         </h1>
         <p class="hero-sub mx-auto" v-reveal>
           Confort Energy transforme vos espaces en lieux beaux, sains et
-          économes en énergie, de la première esquisse jusqu'à la dernière finition.
+          économes en énergie, clés en main.
         </p>
         <div class="hero-cta d-flex flex-wrap justify-center" v-reveal>
           <v-btn x-large depressed rounded color="accent" class="text-none font-weight-bold px-8 white--text mb-3 mr-sm-4" to="/contact">
@@ -303,6 +303,7 @@ export default {
     max-width: 330px;
   }
   .hero-scroll { bottom: calc(18px + env(safe-area-inset-bottom)); }
+  .hero-cta { padding: 0 14px; }
   .hero-cta .v-btn { width: 100%; margin-right: 0 !important; }
   .stat-num { font-size: 2.4rem; }
   .section-title { font-size: 1.85rem; }
