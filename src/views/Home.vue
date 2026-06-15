@@ -231,7 +231,7 @@ export default {
 }
 .hero-scroll {
   position: absolute;
-  bottom: 30px;
+  bottom: 40px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 1;
@@ -302,7 +302,7 @@ export default {
     margin: 0 auto 40px;
     max-width: 330px;
   }
-  .hero-scroll { bottom: calc(18px + env(safe-area-inset-bottom)); }
+  .hero-scroll { bottom: calc(46px + env(safe-area-inset-bottom)); }
   .hero-cta { padding: 0 14px; }
   .hero-cta .v-btn { width: 100%; margin-right: 0 !important; }
   .stat-num { font-size: 2.4rem; }
